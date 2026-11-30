@@ -1,0 +1,32 @@
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261130121438
+Nombre de usuario: DESKTOP-6Q4I79O\pablo
+Usuario RunAs: DESKTOP-6Q4I79O\pablo
+Nombre de la configuración: 
+Máquina: DESKTOP-6Q4I79O (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: powershell.exe -NoLogo -NoProfile -NoExit -File C:\Users\pablo\practica_wordpress_compose_semana6\.local\04-inicio-servicios.ps1
+Id. de proceso: 13540
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PRACTICA TAS6 - Pablo Ortega - 4.o semestre
+Creacion de la red, volumenes y contenedores de WordPress y MySQL
+
+PS> docker compose up -d --wait --wait-timeout 180
+
+PS> docker compose ps
+NAME                               IMAGE                     COMMAND                  SERVICE     CREATED         STATUS                        PORTS
+tas6-wordpress-pablo-mysql-1       mysql:8.4                 "docker-entrypoint.sÔÇª"   mysql       2 minutes ago   Up 2 minutes (healthy)        3306/tcp, 33060/tcp
+tas6-wordpress-pablo-wordpress-1   wordpress:php8.3-apache   "docker-entrypoint.sÔÇª"   wordpress   2 minutes ago   Up About a minute (healthy)   127.0.0.1:8086->80/tcp
+
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261130121722
+**********************

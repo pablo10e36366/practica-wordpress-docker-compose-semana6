@@ -1,0 +1,186 @@
+{
+  "estado": "completado",
+  "pruebas": {
+    "dos_servicios_en_ejecucion": true,
+    "mysql_y_wordpress_healthy": true,
+    "red_personalizada_compartida": true,
+    "wordpress_resuelve_mysql": true,
+    "conexion_mysql_con_usuario_del_sitio": true,
+    "mysql_sin_puertos_publicados": true,
+    "wordpress_publicado_solo_loopback": true,
+    "mysql_tiene_volumen_de_datos": true,
+    "wordpress_tiene_volumen_de_archivos": true,
+    "instalacion_wordpress_completada": true,
+    "panel_administracion_verificado": true,
+    "contenedores_realmente_recreados": true,
+    "mismos_volumenes_despues_de_recrear": true,
+    "entrada_y_contenido_persistentes": true,
+    "archivo_adjunto_persistente": true,
+    "configuracion_compose_valida": true,
+    "inicio_http_200": true,
+    "entrada_http_200_con_marcador": true,
+    "archivo_http_200_con_hash_correcto": true
+  },
+  "entorno": {
+    "docker_server": "29.4.1",
+    "compose": "5.1.3"
+  },
+  "antes": {
+    "fecha": "2026-11-30T12:22:36.525189-05:00",
+    "contenedores": {
+      "mysql": {
+        "id": "ea4a572367ec69c6342d250dd818792f971cad35db77f3c561eedbb3b6b56724",
+        "nombre": "tas6-wordpress-pablo-mysql-1",
+        "imagen": "mysql:8.4",
+        "estado": "running",
+        "salud": "healthy",
+        "redes": [
+          "tas6-wordpress-pablo_red_wordpress"
+        ],
+        "puertos": {
+          "3306/tcp": null,
+          "33060/tcp": null
+        },
+        "volumenes": [
+          {
+            "nombre": "tas6-wordpress-pablo_mysql_data",
+            "destino": "/var/lib/mysql"
+          }
+        ]
+      },
+      "wordpress": {
+        "id": "8f536a07fdef55132349508e87a6acdb6909d443cf1f5f4aa5f4e6c37a75d670",
+        "nombre": "tas6-wordpress-pablo-wordpress-1",
+        "imagen": "wordpress:php8.3-apache",
+        "estado": "running",
+        "salud": "healthy",
+        "redes": [
+          "tas6-wordpress-pablo_red_wordpress"
+        ],
+        "puertos": {
+          "80/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "8086"
+            }
+          ]
+        },
+        "volumenes": [
+          {
+            "nombre": "tas6-wordpress-pablo_wordpress_data",
+            "destino": "/var/www/html"
+          }
+        ]
+      }
+    },
+    "wordpress": {
+      "wordpress_version": "7.1.5",
+      "php_version": "8.3.37",
+      "mysql_version": "8.4.13",
+      "db_host": "mysql:3306",
+      "db_name": "wordpress",
+      "db_user": "wp_user",
+      "dns_mysql": "172.19.0.2",
+      "sitio_instalado": true,
+      "sitio_titulo": "Práctica TAS6 | Pablo Ortega",
+      "sitio_url": "http://localhost:8086",
+      "tablas_wordpress": 12,
+      "post_id": 6,
+      "post_titulo": "Práctica TAS6: WordPress y MySQL con Docker Compose",
+      "post_sha256": "8ed18196000996ef8c4aeb649e16b05101fc7f45d5a3cc7e5ddcfd4618fdadf1",
+      "post_contiene_marcador": true,
+      "adjunto_id": 7,
+      "archivo_existe": true,
+      "archivo_sha256": "58982eb03c751b91ae8ad25e376906d16937fd18b31e9c854fa61701cdc525bb"
+    }
+  },
+  "despues": {
+    "fecha": "2026-11-30T12:24:06.102335-05:00",
+    "contenedores": {
+      "mysql": {
+        "id": "27b660e81138af202c005d6f51b267e414c66b4b752e1bacb04ab8f0a18b1cd9",
+        "nombre": "tas6-wordpress-pablo-mysql-1",
+        "imagen": "mysql:8.4",
+        "estado": "running",
+        "salud": "healthy",
+        "redes": [
+          "tas6-wordpress-pablo_red_wordpress"
+        ],
+        "puertos": {
+          "3306/tcp": null,
+          "33060/tcp": null
+        },
+        "volumenes": [
+          {
+            "nombre": "tas6-wordpress-pablo_mysql_data",
+            "destino": "/var/lib/mysql"
+          }
+        ]
+      },
+      "wordpress": {
+        "id": "de41e194a28156893946b6910eeb95f0b24e17d5f23326a0bc1d8d5a7a88396a",
+        "nombre": "tas6-wordpress-pablo-wordpress-1",
+        "imagen": "wordpress:php8.3-apache",
+        "estado": "running",
+        "salud": "healthy",
+        "redes": [
+          "tas6-wordpress-pablo_red_wordpress"
+        ],
+        "puertos": {
+          "80/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "8086"
+            }
+          ]
+        },
+        "volumenes": [
+          {
+            "nombre": "tas6-wordpress-pablo_wordpress_data",
+            "destino": "/var/www/html"
+          }
+        ]
+      }
+    },
+    "wordpress": {
+      "wordpress_version": "7.1.5",
+      "php_version": "8.3.37",
+      "mysql_version": "8.4.13",
+      "db_host": "mysql:3306",
+      "db_name": "wordpress",
+      "db_user": "wp_user",
+      "dns_mysql": "172.19.0.2",
+      "sitio_instalado": true,
+      "sitio_titulo": "Práctica TAS6 | Pablo Ortega",
+      "sitio_url": "http://localhost:8086",
+      "tablas_wordpress": 12,
+      "post_id": 6,
+      "post_titulo": "Práctica TAS6: WordPress y MySQL con Docker Compose",
+      "post_sha256": "8ed18196000996ef8c4aeb649e16b05101fc7f45d5a3cc7e5ddcfd4618fdadf1",
+      "post_contiene_marcador": true,
+      "adjunto_id": 7,
+      "archivo_existe": true,
+      "archivo_sha256": "58982eb03c751b91ae8ad25e376906d16937fd18b31e9c854fa61701cdc525bb"
+    }
+  },
+  "http": {
+    "inicio": {
+      "codigo": 200,
+      "url": "http://localhost:8086/",
+      "sha256": "8bd9608114e298528137eb70ea2b5d0a9b9298e734b7d3e9097bd04da6608296",
+      "marcador_presente": true
+    },
+    "entrada": {
+      "codigo": 200,
+      "url": "http://localhost:8086/?p=6",
+      "sha256": "1a84afd71442d49d59b481072c100026e058145045bd30e82b042e797507cafd",
+      "marcador_presente": true
+    },
+    "archivo": {
+      "codigo": 200,
+      "url": "http://localhost:8086/wp-content/uploads/2026/11/evidencia-persistencia-tas6.txt",
+      "sha256": "58982eb03c751b91ae8ad25e376906d16937fd18b31e9c854fa61701cdc525bb",
+      "marcador_presente": true
+    }
+  }
+}

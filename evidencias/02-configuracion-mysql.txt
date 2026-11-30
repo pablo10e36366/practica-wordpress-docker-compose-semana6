@@ -1,0 +1,63 @@
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261130121148
+Nombre de usuario: DESKTOP-6Q4I79O\pablo
+Usuario RunAs: DESKTOP-6Q4I79O\pablo
+Nombre de la configuración: 
+Máquina: DESKTOP-6Q4I79O (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: powershell.exe -NoLogo -NoProfile -NoExit -File C:\Users\pablo\practica_wordpress_compose_semana6\.local\02-configuracion-mysql.ps1
+Id. de proceso: 19552
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PRACTICA TAS6 - Pablo Ortega - 4.o semestre
+Servicio MySQL: credenciales mediante archivos privados y volumen
+
+PS> Get-Content .\docker-compose.yml | Select-Object -First 36
+name: tas6-wordpress-pablo
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wp_user
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    secrets:
+      - db_password
+      - db_root_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - red_wordpress
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - MYSQL_PWD="$$(cat /run/secrets/db_root_password)" mysql --protocol=TCP --host=127.0.0.1 --user=root --batch --skip-column-names --execute='SELECT 1' >/dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 24
+      start_period: 40s
+    mem_limit: 1g
+    cpus: 1.0
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261130121151
+**********************

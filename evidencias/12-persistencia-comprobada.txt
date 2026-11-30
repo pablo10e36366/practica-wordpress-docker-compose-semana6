@@ -1,0 +1,47 @@
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261130122405
+Nombre de usuario: DESKTOP-6Q4I79O\pablo
+Usuario RunAs: DESKTOP-6Q4I79O\pablo
+Nombre de la configuración: 
+Máquina: DESKTOP-6Q4I79O (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: powershell.exe -NoLogo -NoProfile -NoExit -File C:\Users\pablo\practica_wordpress_compose_semana6\.local\12-persistencia-comprobada.ps1
+Id. de proceso: 16476
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PRACTICA TAS6 - Pablo Ortega - 4.o semestre
+Comparacion de contenedores, entrada, archivo y volumenes antes y despues
+
+PS> python .\.local\verificar_practica.py despues
+{"estado": "completado", "correctas": 19, "total": 19}
+OK  dos_servicios_en_ejecucion
+OK  mysql_y_wordpress_healthy
+OK  red_personalizada_compartida
+OK  wordpress_resuelve_mysql
+OK  conexion_mysql_con_usuario_del_sitio
+OK  mysql_sin_puertos_publicados
+OK  wordpress_publicado_solo_loopback
+OK  mysql_tiene_volumen_de_datos
+OK  wordpress_tiene_volumen_de_archivos
+OK  instalacion_wordpress_completada
+OK  panel_administracion_verificado
+OK  contenedores_realmente_recreados
+OK  mismos_volumenes_despues_de_recrear
+OK  entrada_y_contenido_persistentes
+OK  archivo_adjunto_persistente
+OK  configuracion_compose_valida
+OK  inicio_http_200
+OK  entrada_http_200_con_marcador
+OK  archivo_http_200_con_hash_correcto
+
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261130122413
+**********************

@@ -1,0 +1,12 @@
+.local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sql
+*.sql.gz
+*.zip
+credenciales*
+acceso_privado*
+__pycache__/

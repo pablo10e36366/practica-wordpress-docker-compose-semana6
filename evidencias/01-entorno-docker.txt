@@ -1,0 +1,44 @@
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261130121033
+Nombre de usuario: DESKTOP-6Q4I79O\pablo
+Usuario RunAs: DESKTOP-6Q4I79O\pablo
+Nombre de la configuración: 
+Máquina: DESKTOP-6Q4I79O (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: powershell.exe -NoLogo -NoProfile -NoExit -File C:\Users\pablo\practica_wordpress_compose_semana6\.local\01-entorno-docker.ps1
+Id. de proceso: 20096
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PRACTICA TAS6 - Pablo Ortega - 4.o semestre
+Docker, Compose y proyecto de la semana 6
+
+PS> Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+2026-11-30 12:10:37
+
+PS> docker --version
+Docker version 29.4.1, build 055a478
+
+PS> docker compose version
+Docker Compose version v5.1.3
+
+PS> docker info --format "Motor: {{.ServerVersion}} | Sistema: {{.OSType}} | CPU: {{.NCPU}}"
+Motor: 29.4.1 | Sistema: linux | CPU: 12
+
+PS> docker compose config --quiet; if ($LASTEXITCODE -eq 0) { "Compose: configuracion valida" }
+Compose: configuracion valida
+
+PS> docker compose config --services
+mysql
+wordpress
+
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261130121050
+**********************

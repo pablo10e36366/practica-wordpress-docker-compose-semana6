@@ -1,0 +1,59 @@
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261130122520
+Nombre de usuario: DESKTOP-6Q4I79O\pablo
+Usuario RunAs: DESKTOP-6Q4I79O\pablo
+Nombre de la configuración: 
+Máquina: DESKTOP-6Q4I79O (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: powershell.exe -NoLogo -NoProfile -NoExit -File C:\Users\pablo\practica_wordpress_compose_semana6\.local\14-verificacion-final.ps1
+Id. de proceso: 2984
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PRACTICA TAS6 - Pablo Ortega - 4.o semestre
+Estado final de los dos servicios y acceso HTTP de WordPress
+
+PS> docker compose ps
+NAME                               IMAGE                     COMMAND                  SERVICE     CREATED              STATUS                        PORTS
+tas6-wordpress-pablo-mysql-1       mysql:8.4                 "docker-entrypoint.s…"   mysql       About a minute ago   Up About a minute (healthy)   3306/tcp, 33060/tcp
+tas6-wordpress-pablo-wordpress-1   wordpress:php8.3-apache   "docker-entrypoint.s…"   wordpress   About a minute ago   Up About a minute (healthy)   127.0.0.1:8086->80/tcp
+
+PS> (Invoke-WebRequest -Uri "http://localhost:8086/" -UseBasicParsing).StatusCode
+200
+
+PS> $r = Get-Content .\evidencias\resultados.json -Raw -Encoding UTF8 | ConvertFrom-Json; "Resultado: " + $r.estado; "Pruebas correctas: " + (@($r.pruebas.PSObject.Properties | Where-Object Value -eq $true).Count) + " de " + $r.pruebas.PSObject.Properties.Count
+Resultado: completado
+Pruebas correctas: 19 de 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+
+PS> python .\scripts\ejecutar_php.py verificar-sitio.php
+{
+    "wordpress_version": "7.1.5",
+    "php_version": "8.3.37",
+    "mysql_version": "8.4.13",
+    "db_host": "mysql:3306",
+    "db_name": "wordpress",
+    "db_user": "wp_user",
+    "dns_mysql": "172.19.0.2",
+    "sitio_instalado": true,
+    "sitio_titulo": "Práctica TAS6 | Pablo Ortega",
+    "sitio_url": "http://localhost:8086",
+    "tablas_wordpress": 12,
+    "post_id": 6,
+    "post_titulo": "Práctica TAS6: WordPress y MySQL con Docker Compose",
+    "post_sha256": "8ed18196000996ef8c4aeb649e16b05101fc7f45d5a3cc7e5ddcfd4618fdadf1",
+    "post_contiene_marcador": true,
+    "adjunto_id": 7,
+    "archivo_existe": true,
+    "archivo_sha256": "58982eb03c751b91ae8ad25e376906d16937fd18b31e9c854fa61701cdc525bb"
+}
+
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261130122523
+**********************

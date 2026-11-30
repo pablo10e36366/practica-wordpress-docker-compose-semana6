@@ -1,0 +1,57 @@
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261130122304
+Nombre de usuario: DESKTOP-6Q4I79O\pablo
+Usuario RunAs: DESKTOP-6Q4I79O\pablo
+Nombre de la configuración: 
+Máquina: DESKTOP-6Q4I79O (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: powershell.exe -NoLogo -NoProfile -NoExit -File C:\Users\pablo\practica_wordpress_compose_semana6\.local\10-red-volumenes-conexion.ps1
+Id. de proceso: 13896
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PRACTICA TAS6 - Pablo Ortega - 4.o semestre
+Red comun, volumenes y consulta real desde WordPress a MySQL
+
+PS> docker network inspect tas6-wordpress-pablo_red_wordpress --format "{{.Name}} | {{.Driver}}{{range .Containers}}`n{{.Name}} {{.IPv4Address}}{{end}}"
+tas6-wordpress-pablo_red_wordpress | bridge
+tas6-wordpress-pablo-wordpress-1 172.19.0.3/16
+tas6-wordpress-pablo-mysql-1 172.19.0.2/16
+
+PS> docker volume ls --filter label=com.docker.compose.project=tas6-wordpress-pablo
+DRIVER    VOLUME NAME
+local     tas6-wordpress-pablo_mysql_data
+local     tas6-wordpress-pablo_wordpress_data
+
+PS> python .\scripts\ejecutar_php.py verificar-sitio.php
+{
+    "wordpress_version": "7.1.5",
+    "php_version": "8.3.37",
+    "mysql_version": "8.4.13",
+    "db_host": "mysql:3306",
+    "db_name": "wordpress",
+    "db_user": "wp_user",
+    "dns_mysql": "172.19.0.2",
+    "sitio_instalado": true,
+    "sitio_titulo": "Pr├íctica TAS6 | Pablo Ortega",
+    "sitio_url": "http://localhost:8086",
+    "tablas_wordpress": 12,
+    "post_id": 6,
+    "post_titulo": "Pr├íctica TAS6: WordPress y MySQL con Docker Compose",
+    "post_sha256": "8ed18196000996ef8c4aeb649e16b05101fc7f45d5a3cc7e5ddcfd4618fdadf1",
+    "post_contiene_marcador": true,
+    "adjunto_id": 7,
+    "archivo_existe": true,
+    "archivo_sha256": "58982eb03c751b91ae8ad25e376906d16937fd18b31e9c854fa61701cdc525bb"
+}
+
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261130122305
+**********************
